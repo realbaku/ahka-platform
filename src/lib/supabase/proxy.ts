@@ -9,6 +9,15 @@ const PROTECTED_PREFIXES = ["/dashboard", "/profiel", "/account", "/welkom", "/s
  * signed-out visitors away from protected pages.
  */
 export async function updateSession(request: NextRequest) {
+  // If Supabase falls back to the Site URL (e.g. the redirect URL is not on its
+  // allowlist), the login code lands on "/?code=…". Forward it to the callback.
+  const { pathname, searchParams } = request.nextUrl;
+  if (pathname !== "/auth/callback" && (searchParams.has("code") || searchParams.has("error_code"))) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

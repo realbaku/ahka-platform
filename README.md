@@ -28,9 +28,9 @@ Stack: Next.js 16 (App Router, `proxy.ts` instead of `middleware.ts`) · TypeScr
    - **URL Configuration:**
      - Site URL: `http://localhost:3000`. Later, your domain.
      - Redirect URLs: add `http://localhost:3000/**` and `https://*-<your-vercel-team>.vercel.app/**` (for previews).
-   - **Email template "Magic link":** set the link to
-     `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`.
-     That way the link also works when the mail opens in another browser, which is common on phones.
+   - **Email templates:** leave the defaults until launch. Supabase only lets you edit them once custom SMTP is set up.
+     - With the defaults, magic links use the PKCE flow: `/auth/callback?code=…`. This only works when the link is opened in the same browser where the login was requested. Otherwise the user sees a clear message.
+     - At launch we switch to Resend SMTP and the `/auth/confirm?token_hash=…` link, which works in any browser. See [docs/launch-checklist.md](docs/launch-checklist.md).
    - **Google** (optional until launch):
      - Enable the provider with a Client ID and secret from Google Cloud (OAuth client, type "Web").
      - In Google Cloud, add the Supabase callback URL that is shown on the provider page.

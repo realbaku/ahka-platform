@@ -6,18 +6,21 @@ import { Button, Field, Notice } from "@/components/ui";
 import { teksten, vul } from "@/content/nl/teksten";
 import { createClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/safe-redirect";
+import type { LoginErrorKey } from "@/lib/auth-errors";
 
 const t = teksten.inloggen;
 
-const errorTexts: Record<string, string> = {
+const errorTexts: Record<LoginErrorKey, string> = {
   link: t.foutLink,
+  verlopen: t.foutVerlopen,
+  "andere-browser": t.foutAndereBrowser,
   leeftijd: t.foutLeeftijd,
 };
 
 export function LoginForm() {
   const params = useSearchParams();
   const next = safeNextPath(params.get("volgende"));
-  const urlError = errorTexts[params.get("fout") ?? ""];
+  const urlError = errorTexts[params.get("fout") as LoginErrorKey] as string | undefined;
 
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");

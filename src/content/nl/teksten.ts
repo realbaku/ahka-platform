@@ -29,7 +29,7 @@ export const teksten = {
     },
     abonnementen: {
       naam: "Abonnementen-opruimer",
-      kort: "Upload het overzicht van je bank. Je ziet meteen wat je per jaar kwijt bent aan abonnementen. Je bestand blijft op je telefoon.",
+      kort: "Kies het bestand van je bank. Het blijft op je telefoon. Je ziet meteen wat je per jaar kwijt bent aan abonnementen.",
       actie: "Check je abonnementen",
     },
     loonstrook: {
@@ -51,6 +51,15 @@ export const teksten = {
     intro: "Maak een cv dat past bij de vacature. Zie welke abonnementen je elke maand betaalt. Snel, in gewone taal.",
     knop: "Begin gratis",
     onderKnop: "Geen betaalgegevens nodig",
+    // Voorbeeldkaart in de bovenkant van de pagina. Bedragen in centen (1399 = € 13,99).
+    voorbeeldTitel: "Voorbeeld: jouw abonnementen",
+    voorbeeldRegels: [
+      { naam: "Streamingdienst", centenPerMaand: 1399 },
+      { naam: "Sportschool", centenPerMaand: 2499 },
+      { naam: "Muziek-app", centenPerMaand: 1199 },
+    ],
+    voorbeeldPerMaand: "/mnd",
+    voorbeeldPerJaar: "Per jaar",
     modulesTitel: "Wat kun je doen?",
     prijsTitel: "Wat kost het?",
     privacyTitel: "Jouw gegevens blijven van jou",
@@ -58,11 +67,17 @@ export const teksten = {
     faqTitel: "Vragen",
   },
 
+  // {aantal} wordt automatisch ingevuld vanuit de instellingen. Laat {aantal} staan.
+  // Regels over meldingen verschijnen pas als Meldingen live is.
   prijzen: {
     gratisNaam: "Gratis",
-    gratisUitleg: "1 keer per tool per maand. 2 meldingen.",
+    gratisAi: "Elke AI-tool {aantal} keer per maand",
+    gratisMeldingen: "{aantal} meldingen",
+    abonnementenGratis: "Abonnementen-opruimer altijd gratis",
     proNaam: "Pro",
-    proUitleg: "40 keer AI per maand, voor alle tools samen. Opzeggen met 2 klikken.",
+    proAi: "{aantal} keer AI per maand, voor alle tools samen",
+    proMeldingen: "Onbeperkt meldingen",
+    proOpzeggen: "Opzeggen met 2 klikken",
     perMaand: "/maand",
     inclBtw: "Prijs incl. btw.",
     geenVerborgenKosten: "Geen verborgen kosten.",
@@ -71,7 +86,7 @@ export const teksten = {
   faq: [
     {
       vraag: "Is het echt gratis?",
-      antwoord: "Ja. Met een gratis account gebruik je elke tool 1 keer per maand. De abonnementen-opruimer is altijd gratis, ook zonder account.",
+      antwoord: "Ja. Met een gratis account gebruik je elke AI-tool 1 keer per maand. De abonnementen-opruimer is altijd gratis, ook zonder account.",
     },
     {
       vraag: "Hoe zeg ik Pro op?",
@@ -95,9 +110,11 @@ export const teksten = {
     of: "of",
     google: "Verder met Google",
     verstuurdTitel: "Check je mail",
-    verstuurd: "We hebben een link gestuurd naar {email}. Open de mail op dit apparaat en klik op de link. Zie je niets? Kijk ook in je spam.",
+    verstuurd: "We hebben een link gestuurd naar {email}. Open de link in deze browser, op dit apparaat. Zie je niets? Kijk ook in je spam.",
     foutAlgemeen: "Dat lukte niet. Probeer het over een paar minuten nog eens.",
-    foutLink: "Deze link werkt niet meer. Vraag een nieuwe link aan.",
+    foutLink: "Deze link werkt niet. Vraag een nieuwe link aan.",
+    foutVerlopen: "Deze link is verlopen. Vraag een nieuwe link aan.",
+    foutAndereBrowser: "Open de link in dezelfde browser waarin je hebt ingelogd, of vraag een nieuwe link aan.",
     foutLeeftijd: "Je moet minimaal 16 jaar zijn om een account te maken. We hebben je gegevens gewist.",
   },
 
