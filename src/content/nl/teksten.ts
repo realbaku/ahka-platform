@@ -112,6 +112,7 @@ export const teksten = {
     verstuurdTitel: "Check je mail",
     verstuurd: "We hebben een link gestuurd naar {email}. Open de link in deze browser, op dit apparaat. Zie je niets? Kijk ook in je spam.",
     foutAlgemeen: "Dat lukte niet. Probeer het over een paar minuten nog eens.",
+    foutTeVaak: "Je hebt te vaak een link aangevraagd. Wacht even (tot een uur) en probeer het dan opnieuw.",
     foutLink: "Deze link werkt niet. Vraag een nieuwe link aan.",
     foutVerlopen: "Deze link is verlopen. Vraag een nieuwe link aan.",
     foutAndereBrowser: "Open de link in dezelfde browser waarin je hebt ingelogd, of vraag een nieuwe link aan.",
@@ -175,7 +176,9 @@ export const teksten = {
     wisTekst: "Dit wist je account en al je gegevens. Dit kun je niet terugdraaien.",
     wisCheck: "Ik snap dat alles wordt gewist",
     wisKnop: "Verwijder alles",
-    gewist: "Je account en al je gegevens zijn gewist.",
+    gewistTitel: "Account verwijderd",
+    gewist: "Je account en al je gegevens zijn gewist. Je bent uitgelogd.",
+    naarHome: "Naar de homepage",
   },
 
   dashboard: {

@@ -10,5 +10,6 @@ export async function deleteMyAccount(formData: FormData) {
   if (!user) redirect("/inloggen");
   // Payments phase: cancel the Mollie subscription here before deleting.
   await deleteAccount(user.id);
-  redirect("/?account=gewist");
+  // A public page (not under /account, which requires login).
+  redirect("/account-verwijderd");
 }

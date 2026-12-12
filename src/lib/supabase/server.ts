@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient as createAdminSupabaseClient } from "@supabase/supabase-js";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 /**
@@ -9,6 +10,10 @@ import { cookies } from "next/headers";
  */
 export async function createClient() {
   const cookieStore = await cookies();
+  // With Partial Prefetching, cookies() can resolve during a runtime prerender.
+  // Supabase reads Date.now() (token expiry), which is not allowed there, so
+  // everything after this line runs at request time only.
+  await io();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

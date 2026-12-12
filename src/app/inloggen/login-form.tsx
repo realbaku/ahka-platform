@@ -6,7 +6,7 @@ import { Button, Field, Notice } from "@/components/ui";
 import { teksten, vul } from "@/content/nl/teksten";
 import { createClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/safe-redirect";
-import type { LoginErrorKey } from "@/lib/auth-errors";
+import { isRateLimitError, type LoginErrorKey } from "@/lib/auth-errors";
 
 const t = teksten.inloggen;
 
@@ -20,13 +20,22 @@ const errorTexts: Record<LoginErrorKey, string> = {
 export function LoginForm() {
   const params = useSearchParams();
   const next = safeNextPath(params.get("volgende"));
-  const urlError = errorTexts[params.get("fout") as LoginErrorKey] as string | undefined;
-
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "te-vaak">("idle");
+  // The ?fout= message only describes the previous attempt; hide it once the user tries again.
+  const [urlErrorDismissed, setUrlErrorDismissed] = useState(false);
+  const urlError = urlErrorDismissed ? undefined : (errorTexts[params.get("fout") as LoginErrorKey] as string | undefined);
+
+  function clearOldError() {
+    setUrlErrorDismissed(true);
+    // Also drop ?fout= and Supabase's #error=… from the address bar (keeps ?volgende=).
+    const keep = params.get("volgende");
+    window.history.replaceState(null, "", keep ? `/inloggen?volgende=${encodeURIComponent(keep)}` : "/inloggen");
+  }
 
   async function sendLink(e: FormEvent) {
     e.preventDefault();
+    clearOldError();
     setStatus("sending");
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithOtp({
@@ -36,10 +45,12 @@ export function LoginForm() {
         emailRedirectTo: `${window.location.origin}/auth/callback?volgende=${encodeURIComponent(next)}`,
       },
     });
-    setStatus(error ? "error" : "sent");
+    if (!error) setStatus("sent");
+    else setStatus(isRateLimitError(error) ? "te-vaak" : "error");
   }
 
   async function google() {
+    clearOldError();
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -62,6 +73,7 @@ export function LoginForm() {
     <div className="flex flex-col gap-4">
       {urlError && <Notice tone="error">{urlError}</Notice>}
       {status === "error" && <Notice tone="error">{t.foutAlgemeen}</Notice>}
+      {status === "te-vaak" && <Notice tone="error">{t.foutTeVaak}</Notice>}
 
       <form onSubmit={sendLink} className="flex flex-col gap-3">
         <Field
